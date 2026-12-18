@@ -44,22 +44,19 @@ fit.save("h2.npz")
 restored = THCFactors.load("h2.npz")
 ```
 
-## Which factors do I need?
+## Choice of factors?
 
 | Attribute | Shape | Meaning |
 | --- | --- | --- |
 | `fit.X` | (N, R) | Unit-normalized AO values at the R selected sites |
 | `fit.Y` | (R, k) | Fragment-constrained factor in k independent Coulomb directions |
-| `fit.Z` | (R, R) | Dense grid interaction, Y times its transpose |
+| `fit.Z` | (R, R) | Dense grid interaction $YY^\mathsf{T}$ |
 | `fit.A`, `fit.B` | (c, N, N) each | Removed and added AO potentials for c molecular response directions |
 
 **Keep A and B with X and Y to reproduce the default corrected interaction.** Define the pair vector $p_{ij}=X_{i,:}\odot X_{j,:}$. In chemists' notation,
 
 $$
-(ij|kl)_{\mathrm{gthc}} =
-(p_{ij}Y)(p_{kl}Y)^\mathsf{T}
-- \sum_a A_{aij} A_{akl}
-+ \sum_a B_{aij} B_{akl}.
+(ij|kl)_{\mathrm{gthc}} = (p_{ij}Y)(p_{kl}Y)^\mathsf{T} - \sum_a A_{aij} A_{akl} + \sum_a B_{aij} B_{akl}.
 $$
 
 The first term can also be evaluated as $p_{ij} Z p_{kl}^{\mathsf{T}}$. The final two terms act in AO-pair space. Both `fit.eri(i, j, k, l)` (zero-based indices) and `fit.get_jk(dm)` include them without allocating a full Z. Use `fit.get_jk(dm, with_k=False)` to skip exchange. The density must be a real symmetric AO matrix. For a spin-summed RHF density the Fock contribution is $J-K/2$.
