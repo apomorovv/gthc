@@ -696,7 +696,10 @@ def smaller_gpu_plan(plan, products):
         return replace(plan, cache_x=False)
     if plan.rows <= 128 and plan.points <= 64 and plan.stream_cols <= 64:
         return None
-    half = lambda x, floor: min(x, max(floor, (x + 1) // 2))
+
+    def half(x, floor):
+        return min(x, max(floor, (x + 1) // 2))
+
     return replace(
         plan,
         rows=half(plan.rows, 128),

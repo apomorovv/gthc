@@ -49,23 +49,26 @@ class THCFactors:
         z.flags.writeable = False
         return z
 
-    def eri(self, i: int, j: int, k: int, l: int) -> float:
+    def eri(self, i: int, j: int, k: int, ell: int) -> float:
         """Return one corrected (ij|kl) in chemists' notation, in Hartree."""
-        i, j, k, l = map(operator.index, (i, j, k, l))
-        if min(i, j, k, l) < 0 or max(i, j, k, l) >= self.X.shape[0]:
+        i, j, k, ell = map(operator.index, (i, j, k, ell))
+        if min(i, j, k, ell) < 0 or max(i, j, k, ell) >= self.X.shape[0]:
             raise IndexError("AO index out of range.")
         left = (self.X[i] * self.X[j]) @ self.Y
-        right = (self.X[k] * self.X[l]) @ self.Y
-        removed = self.A[:, i, j] @ self.A[:, k, l]
-        added = self.B[:, i, j] @ self.B[:, k, l]
+        right = (self.X[k] * self.X[ell]) @ self.Y
+        removed = self.A[:, i, j] @ self.A[:, k, ell]
+        added = self.B[:, i, j] @ self.B[:, k, ell]
         return float(left @ right - removed + added)
 
-    def get_jk(self, dm: Matrix, *, block_size: int = 512) -> tuple[Matrix, Matrix]:
+    def get_jk(
+        self, dm: Matrix, *, block_size: int = 512, with_k: bool = True
+    ) -> tuple[Matrix, Matrix | None]:
         """Contract a real symmetric AO density with the corrected interaction.
 
         Uses PySCF's J and K convention (no implicit occupancy factor).
         Only one block of Z is needed at a time. With an RHF density 2 C C.T
-        the two-electron part of the Fock matrix is J - K/2.
+        the two-electron part of the Fock matrix is J - K/2. Set with_k=False
+        to skip exchange and return (J, None).
         """
         dm = np.asarray(dm)
         n, r = self.X.shape
@@ -83,22 +86,28 @@ class THCFactors:
             rho[s] = np.einsum("ig,ig->g", x[:, s], dm @ x[:, s])
         potential = y @ (y.T @ rho)
         j = np.zeros((n, n))
-        k = np.zeros_like(j)
-        for s in blocks:
+        k = np.zeros_like(j) if with_k else None
+        for index, s in enumerate(blocks):
             xs = x[:, s]
             j += (xs * potential[s]) @ xs.T
+            if not with_k:
+                continue
             row = xs.T @ dm
             mid = np.zeros_like(row)
-            for t in blocks:
+            # The other triangular half is the transpose. Double off-diagonal
+            # contributions before symmetrizing the final AO matrix.
+            for t in blocks[index:]:
                 z = y[s] @ y[t].T
-                mid += (z * (row @ x[:, t])) @ x[:, t].T
+                weight = 1 if s == t else 2
+                mid += weight * ((z * (row @ x[:, t])) @ x[:, t].T)
             k += xs @ mid
 
         for sign, matrices in ((-1, self.A), (1, self.B)):
             for m in matrices:
                 j += sign * np.vdot(m, dm) * m
-                k += sign * (m @ dm @ m.T)
-        return (j + j.T) / 2, (k + k.T) / 2
+                if with_k:
+                    k += sign * (m @ dm @ m.T)
+        return (j + j.T) / 2, (k + k.T) / 2 if with_k else None
 
     def save(self, filename: str | Path) -> None:
         """Save X, Y, A and B as an uncompressed NumPy archive. Z is derivable."""

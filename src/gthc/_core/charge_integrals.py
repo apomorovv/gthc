@@ -7,8 +7,6 @@ from pyscf import gto
 
 from . import integrals, runtime
 
-SUPPORT = 1e-12
-
 
 class RectangularIntegrals:
     def __init__(self, mol, basis, cache, pool):

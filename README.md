@@ -63,7 +63,7 @@ $$
 + \sum_a B_{aij} B_{akl}.
 $$
 
-The first term can also be evaluated as $p_{ij} Z p_{kl}^{\mathsf{T}}$. The final two terms act in AO-pair space. Both `fit.eri(i, j, k, l)` (zero-based indices) and `fit.get_jk(dm)` include them without allocating a full Z. The density must be a real symmetric AO matrix. For a spin-summed RHF density the Fock contribution is $J-K/2$.
+The first term can also be evaluated as $p_{ij} Z p_{kl}^{\mathsf{T}}$. The final two terms act in AO-pair space. Both `fit.eri(i, j, k, l)` (zero-based indices) and `fit.get_jk(dm)` include them without allocating a full Z. Use `fit.get_jk(dm, with_k=False)` to skip exchange. The density must be a real symmetric AO matrix. For a spin-summed RHF density the Fock contribution is $J-K/2$.
 
 Set `atomic_channels=0` for a pure X/Y or X/Z interface. This retains the fragment constraints on Y and disables the final molecular response update. The default is one channel. Two channels require two independent radial choices per participating atom.
 

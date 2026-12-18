@@ -2,7 +2,6 @@
 
 import math
 import os
-import sys
 import threading
 import time
 from collections import OrderedDict
@@ -36,10 +35,7 @@ class FitSettings:
     dual_checkpoint_seconds: float = 180.0
     checkpoint_seconds: float = 180.0
     ridge_relative: float = 1e-10
-    metric_check_rows: int = 256
-    metric_check_columns: int = 8
     cpu_tile: int = 1024
-    cpu_factor_panel: int = 1024
     cpu_memory_fraction: float = 0.95
     gpu_memory_fraction: float = 1.0
     gpu_reserve_gib: float = 0.0
@@ -146,34 +142,16 @@ def available_cpu_threads(requested=None):
 
 
 def host_available_bytes():
-    try:
-        import psutil
+    import psutil
 
-        available = int(psutil.virtual_memory().available)
-    except ImportError:
-        if Path("/proc/meminfo").exists():
-            values = {
-                l.split(":")[0]: int(l.split()[1]) * 1024
-                for l in Path("/proc/meminfo").read_text().splitlines()
-                if ":" in l
-            }
-            available = values.get("MemAvailable", values["MemFree"])
-        elif sys.platform == "darwin":
-            import subprocess
-
-            info = subprocess.check_output(["vm_stat"], text=True).splitlines()
-            page_bytes = int(info[0].split("page size of ")[1].split()[0])
-            pages = dict(line.rstrip(".").split(":", 1) for line in info[1:] if ":" in line)
-            available = page_bytes * sum(
-                int(pages.get(k, 0)) for k in ("Pages free", "Pages inactive", "Pages speculative")
-            )
-        else:
-            available = os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+    available = int(psutil.virtual_memory().available)
     # The container limit can be much smaller than the host's reported RAM.
     try:
         limit = Path("/sys/fs/cgroup/memory.max").read_text().strip()
         used = int(Path("/sys/fs/cgroup/memory.current").read_text())
-        stats = dict(l.split() for l in Path("/sys/fs/cgroup/memory.stat").read_text().splitlines())
+        stats = dict(
+            line.split() for line in Path("/sys/fs/cgroup/memory.stat").read_text().splitlines()
+        )
         reclaim = int(stats.get("inactive_file", 0))
         if limit != "max":
             available = min(available, max(0, int(limit) - used + reclaim))

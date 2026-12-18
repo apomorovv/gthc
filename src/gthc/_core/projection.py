@@ -305,19 +305,12 @@ def pending_prefixes(shared, basis_pairs, missing, sites, nq):
             if len(shape) != 2 or shape[0] != sites:
                 continue
             pair_file = part / "pairs.npy"
-            if pair_file.is_file():
-                pairs = np.load(pair_file, mmap_mode="r")
-            else:
-                # Older workers wrote pairs.npy only at completion. The active
-                # block starts at the first missing column in the ordered basis.
-                pairs = np.ascontiguousarray(basis_pairs[missing[: shape[1]]])
+            pairs = np.load(pair_file, mmap_mode="r")
             if pairs.shape != (shape[1], 2) or array_digest(pairs) != sig:
                 continue
             saved, done, _ = load_partial_projection(part, sig, shape, nq)
             if saved is None or not done:
                 continue
-            if not pair_file.exists():
-                atomic_npy(pair_file, pairs)
             candidates.append((done, part, pairs, saved))
         except (ValueError, OSError, EOFError, KeyError, TypeError):
             continue

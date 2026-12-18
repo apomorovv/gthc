@@ -25,6 +25,9 @@ def test_contractions_and_archive(tmp_path, channels):
     ref = np.einsum("ijkl,kl->ij", eri, dm), np.einsum("ikjl,kl->ij", eri, dm)
     for width in (1, 3, 7, 12):
         np.testing.assert_allclose(fit.get_jk(dm, block_size=width), ref, atol=1e-11)
+    coulomb, exchange = fit.get_jk(dm, with_k=False)
+    np.testing.assert_allclose(coulomb, ref[0], atol=1e-11)
+    assert exchange is None
     assert "Z" not in vars(fit)
     np.testing.assert_allclose(fit.Z, y @ y.T)
     assert fit.Z is fit.Z

@@ -31,10 +31,10 @@ def tilefile(folder, i, j):
 
 
 def diagonal_chol(a):
-    l, info = linalg.lapack.dpotrf(np.asfortranarray(a), lower=1, overwrite_a=True, clean=1)
+    lower, info = linalg.lapack.dpotrf(np.asfortranarray(a), lower=1, overwrite_a=True, clean=1)
     if info:
         raise ArithmeticError(f"Grid Cholesky failed at minor {info}")
-    return l
+    return lower
 
 
 def fixed_gram(x, parts, g, tiles, gpu, policy):
@@ -134,8 +134,8 @@ def factor_grid(x, folder, opt, policy, gpu):
         use_gpu = gpu is not None and 4 * g.nbytes < devspace
         if use_gpu:
             try:
-                l = gpu.host(gpu.call("dense_potrf", chol_device, gpu.array(g)))
-                if not np.isfinite(l.diagonal()).all():
+                lower = gpu.host(gpu.call("dense_potrf", chol_device, gpu.array(g)))
+                if not np.isfinite(lower.diagonal()).all():
                     raise runtime.CPUFallbackRequired("GPU POTRF diagonal")
                 layout["factor_backend"] = "jax"
             except Exception as e:
@@ -143,9 +143,9 @@ def factor_grid(x, folder, opt, policy, gpu):
                     raise
                 use_gpu = False
         if not use_gpu:
-            l = diagonal_chol(g)
+            lower = diagonal_chol(g)
             layout["factor_backend"] = "lapack"
-        storage.atomic_npy(folder / "dense.npy", l)
+        storage.atomic_npy(folder / "dense.npy", lower)
     if layout["mode"] == "out-of-core":
         layout["factor_backend"] = "blocked"
         from .block_chol import factor

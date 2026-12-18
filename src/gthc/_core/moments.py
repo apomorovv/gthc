@@ -134,10 +134,19 @@ def atom_products(mol):
         ]
         home = ia if ia in reps else nearest[0]
         other = next((int(j) for j in nearest if j != home), home)
-        t, d, v, l = reps[home]
+        t, d, v, angular = reps[home]
         _, d2, v2, l2 = reps[other]
-        left = [(t, t), (d, d), (v, v), (l, l), (l, v), (d, d2), (v2, v2), (l2, l2)]
-        right = [(v, v), (l, d), (v2, v2)]
+        left = [
+            (t, t),
+            (d, d),
+            (v, v),
+            (angular, angular),
+            (angular, v),
+            (d, d2),
+            (v2, v2),
+            (l2, l2),
+        ]
+        right = [(v, v), (angular, d), (v2, v2)]
         features.append(
             (
                 tuple(dict.fromkeys(canonical_pair(*p) for p in left)),

@@ -123,7 +123,7 @@ def compile_metric(directory):
     )
     candidates = [os.environ.get("CC"), "cc", sysconfig.get_config_var("CC")]
     compiler = next(
-        (shlex.split(c) for c in candidates if c and shutil.which(shlex.split(c)[0])),
+        (shlex.split(c) for c in candidates if c and c.strip() and shutil.which(shlex.split(c)[0])),
         [],
     )
     if include is None or not compiler or shutil.which(compiler[0]) is None:

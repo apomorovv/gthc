@@ -43,7 +43,7 @@ def factor(x, folder, parts, shift, policy, gpu):
 
     from .linear import diagonal_chol, tile_valid, tilefile
 
-    n, r = x.shape
+    n = x.shape[0]
     w = length(parts[0])
     missing = sum(
         8 * length(si) * length(sj) + 4096

@@ -152,24 +152,24 @@ def rectangle(a, b):
     return a @ b.T
 
 
-def subtract(a, l, b):
-    return a - l @ b
+def subtract(a, lower, b):
+    return a - lower @ b
 
 
-def subtract_t(a, l, b):
-    return a - l.T @ b
+def subtract_t(a, lower, b):
+    return a - lower.T @ b
 
 
-def forward(l, b):
+def forward(lower, b):
     from jax.scipy.linalg import solve_triangular
 
-    return solve_triangular(l, b, lower=True)
+    return solve_triangular(lower, b, lower=True)
 
 
-def backward(l, b):
+def backward(lower, b):
     from jax.scipy.linalg import solve_triangular
 
-    return solve_triangular(l, b, lower=True, trans="T")
+    return solve_triangular(lower, b, lower=True, trans="T")
 
 
 def pilot(engine, a, b):
@@ -240,19 +240,21 @@ def balanced_width(n, cap, multiple=64):
 
 
 def io_counts():
-    import resource
-
     import psutil
 
-    ru = resource.getrusage(resource.RUSAGE_SELF)
+    try:
+        import resource
+
+        ru = resource.getrusage(resource.RUSAGE_SELF)
+        minor, major = ru.ru_minflt, ru.ru_majflt
+    except ImportError:
+        minor = major = None
     try:
         v = psutil.Process().io_counters()
         rb, wb = v.read_bytes, v.write_bytes
     except (AttributeError, OSError, psutil.Error):
         rb = wb = None
-    return dict(
-        os_read_bytes=rb, os_write_bytes=wb, minor_faults=ru.ru_minflt, major_faults=ru.ru_majflt
-    )
+    return dict(os_read_bytes=rb, os_write_bytes=wb, minor_faults=minor, major_faults=major)
 
 
 def io_delta(before):
