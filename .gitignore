@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Construction checkpoints and experiment outputs
+.gthc/
+gthc-????????????????/
+results/
