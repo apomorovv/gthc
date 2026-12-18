@@ -2,8 +2,7 @@
 
 Gaussian tensor hypercontraction of electron repulsion integrals through kinetic-metric spatial selection, Coulomb-metric product compression, adaptive real-space projection, and low-rank Coulomb-response corrections.
 
-Given a molecule and a Gaussian basis, `build_thc` returns the factors in the input AO order. It requires no converged molecular orbitals, user-supplied density or benchmark data.
-
+Given a molecule and a Gaussian basis, `build_thc` returns the factors in the input AO order.
 ## Installation
 
 From a checkout of this branch, use Python 3.10 or newer with PySCF.
