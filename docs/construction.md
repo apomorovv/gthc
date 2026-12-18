@@ -29,7 +29,7 @@ $$
 P_{ga}=\sum_q w_q [x_g^\mathsf{T}\chi(r_q)]^2 v_a(r_q).
 $$
 
-[Overlap control](../src/gthc/_core/overlap_control.py) computes $\Delta S=S-\sum_q w_q\chi(r_q)\chi(r_q)^\mathsf{T}$. For each atom A form $M_{gA}=\sum_{i\in A}X_{ig}(\Delta S x_g)_i$. With $V_{Aa}=v_a(R_A)$ the corrected right-hand side is $H=(P+MV)W$. A spatially constant potential therefore has its analytical overlap moment.
+[Overlap control](../src/gthc/_core/overlap_control.py) computes $\Delta S = S - \sum_q w_q \chi(r_q)\chi(r_q)^{\mathsf{T}}$. For each atom $A$, form $M_{gA} = \sum_{i \in A} X_{ig} (\Delta S\, x_g)_i$. With $V_{Aa} = v_a(R_A)$, the corrected right-hand side is $H = (P + MV)W$. A spatially constant potential therefore has its analytical overlap moment.
 
 ## 4–5. Factor the grid metric and solve
 
