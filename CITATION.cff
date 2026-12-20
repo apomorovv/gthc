@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use gthc in your research, please cite the software version used for your calculations."
+type: software
+title: "gthc: Gaussian Tensor Hypercontraction"
+version: "0.1.0"
+authors:
+  - family-names: Pomorov
+    given-names: Andrei
+    affiliation: University of South Florida
+repository-code: "https://github.com/apomorovv/gthc"
+license: MIT
+abstract: >-
+  gthc constructs tensor hypercontractions of molecular electron repulsion
+  integrals from Gaussian basis sets. It combines kinetic-metric site selection,
+  Coulomb-metric product compression, adaptive real-space projection and
+  low-rank corrections to the Coulomb response.
+keywords:
+  - tensor hypercontraction
+  - Gaussian basis sets
+  - electronic structure
+  - quantum chemistry

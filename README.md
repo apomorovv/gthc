@@ -1,11 +1,12 @@
-# README
+# gthc
 
 Gaussian tensor hypercontraction of electron repulsion integrals through kinetic-metric spatial selection, Coulomb-metric product compression, adaptive real-space projection, and low-rank Coulomb-response corrections.
 
 Given a molecule and a Gaussian basis, `build_thc` returns the factors in the input AO order.
+
 ## Installation
 
-From a checkout of this branch, use Python 3.10 or newer with PySCF.
+Use Python 3.10 or newer. From a checkout of the repository, run
 
 ```bash
 python -m pip install .
@@ -98,4 +99,11 @@ python -m pip install -e '.[test]'
 python -m pytest -q
 ```
 
-The [construction guide](docs/construction.md) maps the equations to the implementation. The [benchmarks](benchmarks/README.md) contain the molecular accuracy study and water scaling experiments. They are separate from package installation and never run on import.
+The [construction guide](https://github.com/apomorovv/gthc/blob/main/docs/construction.md) maps the equations to the implementation. The [benchmarks](https://github.com/apomorovv/gthc/blob/main/benchmarks/README.md) contain the molecular accuracy study and water scaling experiments. They are separate from package installation and never run on import.
+
+## Citation
+
+Please cite the version of gthc used in your calculations.
+
+Andrei Pomorov. *gthc: Gaussian Tensor Hypercontraction*, version 0.1.0.
+[Source code](https://github.com/apomorovv/gthc) · [Citation metadata](https://github.com/apomorovv/gthc/blob/main/CITATION.cff) · [Changelog](https://github.com/apomorovv/gthc/blob/main/CHANGELOG.md)
