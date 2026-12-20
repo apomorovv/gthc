@@ -8,7 +8,13 @@ Given a molecule and a Gaussian basis, `build_thc` returns the factors in the in
 
 ## Installation
 
-Use Python 3.10 or newer. To install the archived release from GitHub, run
+Use Python 3.10 or newer. Install [gthc from PyPI](https://pypi.org/project/gthc/) with
+
+```bash
+python -m pip install gthc
+```
+
+For the archived version, run `python -m pip install gthc==0.1.0` or install the same release from GitHub.
 
 ```bash
 python -m pip install git+https://github.com/apomorovv/gthc.git@v0.1.0
