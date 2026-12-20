@@ -3,6 +3,7 @@ message: "If you use gthc in your research, please cite the software version use
 type: software
 title: "gthc: Gaussian Tensor Hypercontraction"
 version: "0.1.0"
+doi: "10.5281/zenodo.25437872"
 authors:
   - family-names: Pomorov
     given-names: Andrei

@@ -1,12 +1,20 @@
 # gthc
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25437871.svg)](https://doi.org/10.5281/zenodo.25437871)
+
 Gaussian tensor hypercontraction of electron repulsion integrals through kinetic-metric spatial selection, Coulomb-metric product compression, adaptive real-space projection, and low-rank Coulomb-response corrections.
 
 Given a molecule and a Gaussian basis, `build_thc` returns the factors in the input AO order.
 
 ## Installation
 
-Use Python 3.10 or newer. From a checkout of the repository, run
+Use Python 3.10 or newer. To install the archived release from GitHub, run
+
+```bash
+python -m pip install git+https://github.com/apomorovv/gthc.git@v0.1.0
+```
+
+From a checkout of the repository, run
 
 ```bash
 python -m pip install .
@@ -105,5 +113,8 @@ The [construction guide](https://github.com/apomorovv/gthc/blob/main/docs/constr
 
 Please cite the version of gthc used in your calculations.
 
-Andrei Pomorov. *gthc: Gaussian Tensor Hypercontraction*, version 0.1.0.
+Andrei Pomorov. *gthc: Gaussian Tensor Hypercontraction*, version 0.1.0. Zenodo (2026). [https://doi.org/10.5281/zenodo.25437872](https://doi.org/10.5281/zenodo.25437872)
+
+The [project DOI](https://doi.org/10.5281/zenodo.25437871) covers all releases and resolves to the latest archived version.
+
 [Source code](https://github.com/apomorovv/gthc) · [Citation metadata](https://github.com/apomorovv/gthc/blob/main/CITATION.cff) · [Changelog](https://github.com/apomorovv/gthc/blob/main/CHANGELOG.md)
